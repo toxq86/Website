@@ -37,6 +37,17 @@ h2{font-size:2rem;text-align:center;margin-bottom:12px}
 .card p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
 .card .btn{padding:11px 24px}
 .contact{text-align:center}
+.faq{text-align:center}
+.faq-main{border:0;cursor:pointer}
+.faq-body{max-width:720px;margin:36px auto 0;text-align:left}
+.faq-body[hidden],.faq-a[hidden]{display:none}
+.faq-body .photo{max-width:520px;margin:0 auto 28px}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin-top:12px;font:.85rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;text-align:left;cursor:pointer}
+.faq-q:hover{border-color:var(--accent)}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--accent);flex:none}
+.faq-q[aria-expanded="true"]::after{content:"\2212"}
+.faq-a{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 3px 3px;padding:18px 20px;margin:0;color:var(--muted)}
+.faq-q[aria-expanded="true"]{border-bottom-left-radius:0;border-bottom-right-radius:0}
 footer{text-align:center;padding:30px 5vw;color:var(--muted);font:.8rem system-ui,sans-serif;border-top:1px solid var(--line)}
 @media(max-width:700px){.about,.grid{grid-template-columns:1fr}.card:last-child:nth-child(odd){width:100%}nav a{margin-left:14px}}
 </style>
@@ -45,7 +56,7 @@ footer{text-align:center;padding:30px 5vw;color:var(--muted);font:.8rem system-u
  
 <header>
   <a class="logo" href="#top">Your Name</a>
-  <nav><a href="#about">About</a><a href="#sessions">Sessions</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#about">About</a><a href="#sessions">Sessions</a><a href="#contact">Contact</a><a href="#faq">FAQs</a></nav>
 </header>
  
 <div class="hero" id="top">
@@ -110,6 +121,27 @@ footer{text-align:center;padding:30px 5vw;color:var(--muted);font:.8rem system-u
   <a class="btn" id="touch" href="mailto:youremail@example.com?subject=Photography%20Inquiry">Get in Touch</a>
 </section>
  
+<section class="faq" id="faq">
+  <button class="btn faq-main" id="faqToggle" aria-expanded="false" aria-controls="faqBody">FAQs</button>
+  <div class="faq-body" id="faqBody" hidden>
+    <div class="photo ratio-l" title="Click to add a picture"><span>FAQ photo — click to add</span></div>
+    <button class="faq-q" aria-expanded="false">DO YOU TRAVEL?</button>
+    <p class="faq-a" hidden>Yes! I love traveling for sessions. Write your travel area here and mention any travel fee for locations outside your normal range.</p>
+    <button class="faq-q" aria-expanded="false">HOW MANY PHOTOS DO WE GET?</button>
+    <p class="faq-a" hidden>Write how many edited photos clients can expect for each session type, and whether that number changes for weddings, couples, seniors, families, or pets.</p>
+    <button class="faq-q" aria-expanded="false">HOW DO WE GET OUR PHOTOS?</button>
+    <p class="faq-a" hidden>Write how you deliver photos here, such as a private online gallery with a download link, and how long it takes after the session.</p>
+    <button class="faq-q" aria-expanded="false">DO YOU EDIT THE PHOTOS?</button>
+    <p class="faq-a" hidden>Yes! Every photo is carefully edited for color, lighting, and clarity. Describe your editing style here.</p>
+    <button class="faq-q" aria-expanded="false">HOW DO WE BOOK YOU?</button>
+    <p class="faq-a" hidden>Click Get in Touch and send me your session type, preferred date, and location. Add any deposit or contract details here.</p>
+    <button class="faq-q" aria-expanded="false">CAN YOU HELP US WITH PLANNING?</button>
+    <p class="faq-a" hidden>Absolutely! I'm happy to help with picking locations, timing, and the flow of your session. Add any extra planning details here.</p>
+    <button class="faq-q" aria-expanded="false">WHAT IF I DON'T KNOW WHAT TO WEAR OR HOW TO ACT IN FRONT OF THE CAMERA?</button>
+    <p class="faq-a" hidden>That's completely normal! I'll guide you through every pose and moment, and I'm happy to share outfit ideas before your session so you feel comfortable and confident.</p>
+  </div>
+</section>
+ 
 <footer>&copy; 2026 Your Name Photography</footer>
  
 <script>
@@ -136,6 +168,18 @@ document.querySelectorAll('[data-type]').forEach(function(b){
     document.getElementById('touch').href='mailto:youremail@example.com?subject='+encodeURIComponent(b.dataset.type+' Session Inquiry');
   });
 });
+// FAQs: main button opens the section, each question opens its answer
+(function(){
+  var t=document.getElementById('faqToggle'),b=document.getElementById('faqBody');
+  t.addEventListener('click',function(){
+    var open=b.hidden;b.hidden=!open;t.setAttribute('aria-expanded',open);
+  });
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var a=q.nextElementSibling,open=a.hidden;a.hidden=!open;q.setAttribute('aria-expanded',open);
+    });
+  });
+})();
 </script>
 </body>
 </html>
