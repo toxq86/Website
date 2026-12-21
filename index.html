@@ -52,4 +52,259 @@ h2{font-size:clamp(2rem,4vw,2.7rem);text-align:center;margin-bottom:14px}
 .ratio-p{aspect-ratio:4/5}.ratio-t{aspect-ratio:3/4}.ratio-l{aspect-ratio:4/3}
 .photo.has-img{border-color:transparent}
 
-/* Photo galleries inside session
+/* Photo galleries inside session cards */
+.slider img{opacity:0;transition:opacity .35s}
+.slider img.on{opacity:1}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,253,250,.85);color:var(--text);font:400 1.1rem/1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrow:hover{background:#fff;color:var(--accent)}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;gap:7px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.about h2{text-align:left;font-family:var(--script);font-size:clamp(2.8rem,6vw,3.6rem);line-height:1.1;margin-bottom:4px}
+.about .glad{font-style:italic;color:var(--muted);margin:0 0 18px}
+.about p{margin:0 0 16px}
+.signature{font-family:var(--script);font-size:2.2rem;color:var(--accent);margin-top:6px;text-align:right;padding-right:10%}
+.frame{padding:16px;background:linear-gradient(135deg,#8a6446,#4a3222 50%,#7a5739);border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(255,255,255,.12)}
+.frame .photo{border:16px solid #f7f3ec;box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25),inset 0 0 10px rgba(0,0,0,.25)}
+
+/* Sessions */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 30px;max-width:780px;margin:0 auto}
+.card{text-align:center}
+.card h3{font:500 .82rem var(--sans);letter-spacing:.3em;text-transform:uppercase;margin:20px 0 8px}
+.card p{color:var(--muted);margin:0 auto;max-width:300px;font-size:1.05rem}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--text);color:#fff;padding:16px 42px;border:0;border-radius:0;font:500 .74rem var(--sans);text-transform:uppercase;letter-spacing:.3em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent)}
+.contact{text-align:center}
+.contact .area{font:300 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+
+/* Prices + FAQs */
+.faq{text-align:center;padding-top:0}
+#packages{padding-top:84px;padding-bottom:20px}
+.faq-body{max-width:740px;margin:40px auto 0;text-align:left}
+.faq-body[hidden],.faq-a[hidden]{display:none}
+.faq-body .photo{max-width:540px;margin:0 auto 30px}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:transparent;color:var(--text);border:0;border-bottom:1px solid var(--line);padding:20px 4px;font:500 .78rem var(--sans);text-transform:uppercase;letter-spacing:.14em;text-align:left;cursor:pointer}
+.faq-q:hover{color:var(--accent)}
+.faq-q::after{content:"+";font:300 1.5rem var(--sans);color:var(--accent);flex:none}
+.faq-q[aria-expanded="true"]::after{content:"\2212"}
+.pkgs{list-style:none;margin:0;padding:0}
+.pkgs li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.pkgs li:last-child{border-bottom:0}
+.pkg-name{font:500 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+.pkg-price{font:500 1rem var(--sans);color:var(--accent)}
+.pkg-desc{grid-column:1 / -1;color:var(--muted)}
+.faq-a{padding:16px 4px 22px;margin:0;color:var(--muted);border-bottom:1px solid var(--line)}
+
+/* Footer */
+.social{display:flex;justify-content:center;gap:16px}
+.social a{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--muted);text-decoration:none}
+.social a:hover{color:var(--accent);border-color:var(--accent)}
+.social svg{width:14px;height:14px;fill:currentColor}
+footer{text-align:center;padding:46px 5vw 40px;background:var(--cream);border-top:1px solid var(--line)}
+footer .name{font-family:var(--script);font-size:2.6rem;line-height:1}
+footer .small{font:300 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+footer .social{margin:18px 0 0}
+
+@media(max-width:900px){
+  .about{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  nav a{margin:2px 9px;letter-spacing:.14em}
+}
+</style>
+<script>
+/* ===== YOUR EMAIL — change it here and every email link on the page updates ===== */
+var MY_EMAIL = "youremail@example.com";
+</script>
+</head>
+<body>
+
+<header id="top">
+  <a class="brand" href="#top"><span class="name">Alivia</span><span class="word">Photography</span></a>
+  <p class="tagline">Northwest, PA Photographer &nbsp;·&nbsp; Couples · Seniors · Families · Pets</p>
+</header>
+
+<nav>
+  <a href="#about">About</a><a href="#sessions">Sessions</a><a href="#packages">Prices</a><a href="#contact">Contact</a><a href="#faq">FAQs</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="kicker">Natural · Timeless · Joyful</div>
+    <h1>Capturing the moments<br>you'll want to remember</h1>
+  </div>
+</div>
+
+<section id="about">
+  <div class="about">
+    <div class="frame"><div class="photo ratio-p has-img"><img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="Portrait of Alivia"></div></div>
+    <div>
+      <span class="eyebrow" style="text-align:left">About Me</span>
+      <h2>Hi, I'm Alivia!</h2>
+      <p class="glad">(And I'm so glad you're here!)</p>
+      <p>I'm a new photographer in Northwestern PA. I'm always up for trying new ideas with a camera. I love capturing the joy in every season and the fun times that come with it. I'm so excited to work with you!</p>
+      <div class="signature">Alivia</div>
+    </div>
+  </div>
+</section>
+
+<section id="sessions" class="band">
+  <div class="inner">
+    <span class="eyebrow">Sessions</span>
+    <h2>What's Possible</h2>
+    <p class="sub">Every session is relaxed, personal, and all about you.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="photo ratio-t has-img slider"><img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="A couple sharing a quiet moment by a creek in the woods">
+          <img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="A couple embracing in golden backlight by a stream"></div>
+        <h3>Couples</h3>
+        <p>Engagements, anniversaries, or just because — relaxed, romantic sessions.</p>
+      </div>
+      <div class="card">
+        <div class="photo ratio-t has-img slider"><img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="Portrait in a cozy sweater with white flowers against fall trees">
+          <img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="Portrait leaning on a tree in a knit cardigan">
+          <img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="Portrait standing between two tree trunks"></div>
+        <h3>Seniors/Portraits</h3>
+        <p>Celebrate this milestone with portraits that show your personality.</p>
+      </div>
+      <div class="card">
+        <div class="photo ratio-t has-img slider"><img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="An expecting couple holding ultrasound photos by an evergreen tree">
+          <img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="Hands holding tiny red baby booties by a cozy knit sweater"></div>
+        <h3>Families</h3>
+        <p>Genuine, joyful portraits of the people who matter most.</p>
+      </div>
+      <div class="card">
+        <div class="photo ratio-t has-img slider"><img src="data:image/jpeg;base64,...PHOTO_DATA..." alt="A small white dog resting on a soft blanket" style="object-position:28% 50%"></div>
+        <h3>Pets</h3>
+        <p>Playful, heartfelt portraits of your furry (or feathered) family members.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="packages">
+  <h2>Prices &amp; Packages</h2>
+  <p class="sub">Tap below to see the packages for each type of session.</p>
+  <button class="btn toggle" aria-expanded="false" aria-controls="pkgBody">PRICES/PACKAGES</button>
+  <div class="faq-body" id="pkgBody" hidden>
+    <button class="faq-q" aria-expanded="false">COUPLES</button>
+    <div class="faq-a" hidden>
+      <ul class="pkgs">
+        <li><span class="pkg-name">1: Mini</span><span class="pkg-price">$80</span><span class="pkg-desc">This package includes 20 minutes of shoot time with 25+ high quality photos.</span></li>
+        <li><span class="pkg-name">2: Classic</span><span class="pkg-price">$100</span><span class="pkg-desc">This package includes 1 hour of shoot time with 50+ high quality photos.</span></li>
+        <li><span class="pkg-name">3: Deluxe</span><span class="pkg-price">$125</span><span class="pkg-desc">This package includes an hour and a half of shoot time with 95+ high quality images.</span></li>
+      </ul>
+    </div>
+    <button class="faq-q" aria-expanded="false">SENIORS/PORTRAITS</button>
+    <div class="faq-a" hidden>
+      <ul class="pkgs">
+        <li><span class="pkg-name">1: Mini</span><span class="pkg-price">$50</span><span class="pkg-desc">30 minutes of shoot time with 46+ high quality photos.</span></li>
+        <li><span class="pkg-name">2: Classic</span><span class="pkg-price">$80</span><span class="pkg-desc">1 hour of shoot time with 70+ high quality photos.</span></li>
+        <li><span class="pkg-name">3: Deluxe</span><span class="pkg-price">$100</span><span class="pkg-desc">An hour and a half of shoot time with 95+ high quality photos.</span></li>
+      </ul>
+    </div>
+    <button class="faq-q" aria-expanded="false">FAMILIES</button>
+    <div class="faq-a" hidden>
+      <ul class="pkgs">
+        <li><span class="pkg-name">1: Mini</span><span class="pkg-price">$80</span><span class="pkg-desc">40 minutes of shoot time with 50+ high quality images.</span></li>
+        <li><span class="pkg-name">2: Classic</span><span class="pkg-price">$100</span><span class="pkg-desc">1 hour of shoot time with 90+ high quality images.</span></li>
+      </ul>
+    </div>
+    <button class="faq-q" aria-expanded="false">PETS</button>
+    <div class="faq-a" hidden>
+      <ul class="pkgs">
+        <li><span class="pkg-name">1: Mini</span><span class="pkg-price">$40</span><span class="pkg-desc">30 minutes of shoot time with 45+ high quality photos.</span></li>
+        <li><span class="pkg-name">2: Classic</span><span class="pkg-price">$80</span><span class="pkg-desc">50 minutes of shoot time with 90+ high quality photos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="inner">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's Work Together</h2>
+    <p class="sub">Have a date in mind or a question? Send me a message and I'll get back to you soon.</p>
+    <a class="btn email-link" id="touch" href="#" data-subject="Photography Inquiry">CONTACT US!</a>
+    <div class="area">Serving Northwest, PA &amp; the surrounding areas</div>
+  </div>
+</section>
+
+<section class="faq" id="faq" style="padding-top:84px">
+  <button class="btn toggle" aria-expanded="false" aria-controls="faqBody">FAQs</button>
+  <div class="faq-body" id="faqBody" hidden>
+    <div class="photo ratio-l"><span>FAQ photo</span></div>
+    <button class="faq-q" aria-expanded="false">HOW MANY PHOTOS DO WE GET?</button>
+    <p class="faq-a" hidden>It all depends on the package you book!</p>
+    <button class="faq-q" aria-expanded="false">HOW DO WE GET OUR PHOTOS?</button>
+    <p class="faq-a" hidden>Write how you deliver photos here, such as a private online gallery with a download link, and how long it takes after the session.</p>
+    <button class="faq-q" aria-expanded="false">DO YOU EDIT THE PHOTOS?</button>
+    <p class="faq-a" hidden>Yes! I spend hours perfecting the quality of your images so you can be sure you're getting the best high quality images possible to share!</p>
+    <button class="faq-q" aria-expanded="false">HOW DO WE BOOK YOU?</button>
+    <p class="faq-a" hidden>Click the CONTACT US tab or the Instagram button at the bottom of the page and begin.</p>
+    <button class="faq-q" aria-expanded="false">CAN YOU HELP US WITH PLANNING?</button>
+    <p class="faq-a" hidden>Absolutely! When you book with me, I will be there every step of the way and help you accomplish the visions you have for the session.</p>
+    <button class="faq-q" aria-expanded="false">WHAT IF I DON'T KNOW WHAT TO WEAR OR HOW TO ACT IN FRONT OF THE CAMERA?</button>
+    <p class="faq-a" hidden>No worries. I will help suggest outfits and guide poses for you so you can feel comfortable and stress free.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="name">Alivia</div>
+  <div class="social">
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.9-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+    <a href="https://www.instagram.com/_inlivslens/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.3 16 1.2C14.3 1.1 9.7 1.1 8 1.2c-1.6.1-3 .4-4.2 1.6S2.2 5.5 2.1 7.1C2 8.8 2 13.2 2.1 14.9c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.1 0-7.8zM19.8 17a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 17c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 4.7C8.7 4.2 11.5 4.3 12.8 4.3s4.1-.1 5.3.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg></a>
+    <a class="email-link" href="#" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a>
+  </div>
+  <div class="small">&copy; 2026 Alivia Photography &nbsp;·&nbsp; Capturing Northwest, PA</div>
+</footer>
+
+<script>
+// Point every email link at MY_EMAIL (set at the top of this file)
+document.querySelectorAll('.email-link').forEach(function(a){
+  var subj=a.getAttribute('data-subject');
+  a.href='mailto:'+MY_EMAIL+(subj?'?subject='+encodeURIComponent(subj):'');
+});
+// Photo galleries: arrows + dots when a card has more than one photo
+document.querySelectorAll('.slider').forEach(function(box){
+  var imgs=box.querySelectorAll('img'),n=imgs.length,i=0;
+  if(!n)return;
+  imgs[0].classList.add('on');
+  if(n<2)return;
+  var dots=document.createElement('div');dots.className='dots';
+  for(var k=0;k<n;k++){dots.appendChild(document.createElement('i'));}
+  function show(j){
+    imgs[i].classList.remove('on');dots.children[i].classList.remove('on');
+    i=(j+n)%n;
+    imgs[i].classList.add('on');dots.children[i].classList.add('on');
+  }
+  [['prev','\u2039','Previous photo',-1],['next','\u203A','Next photo',1]].forEach(function(d){
+    var b=document.createElement('button');b.type='button';b.className='arrow '+d[0];
+    b.textContent=d[1];b.setAttribute('aria-label',d[2]);
+    b.addEventListener('click',function(){show(i+d[3]);});
+    box.appendChild(b);
+  });
+  box.appendChild(dots);dots.children[0].classList.add('on');
+});
+// Prices and FAQs: main buttons open their sections, each question opens its answer
+document.querySelectorAll('.toggle').forEach(function(t){
+  var b=document.getElementById(t.getAttribute('aria-controls'));
+  t.addEventListener('click',function(){
+    var open=b.hidden;b.hidden=!open;t.setAttribute('aria-expanded',open);
+  });
+});
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var a=q.nextElementSibling,open=a.hidden;a.hidden=!open;q.setAttribute('aria-expanded',open);
+  });
+});
+</script>
+</body>
+</html>
